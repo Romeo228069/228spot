@@ -322,9 +322,9 @@ async function lege(f, zu) {
 async function importiere(dateien, zu) {
   const l = [...dateien]; if (!l.length) return; melde(l.length > 1 ? `${l.length} Fotos werden gelesen…` : "Foto wird gelesen…"); const neu = new Set(), dazu = new Set(), ohne = []; let schief = 0;
   for (const d of l) try { const r = await lege(await Foto.datei(d), zu); (r.neu ? neu : neu.has(r.s) ? neu : dazu).add(r.s); if (r.s.lat == null && !ohne.includes(r.s)) ohne.push(r.s); } catch (f) { console.warn(f); schief++; }
-  const alle = [...neu, ...dazu]; if (!alle.length) return melde("Das Foto ließ sich nicht lesen. Nimm ein JPEG oder HEIC aus deiner Mediathek.");
+  const alle = [...neu, ...dazu]; if (!alle.length) return melde("Das Foto ließ sich nicht lesen. HEIC geht nur in Safari, JPEG überall.");
   if (ohne.length) { melde(ohne.length === 1 ? "Im Foto steckt kein Standort. Setz den Ort selbst." : `${ohne.length} Fotos ohne Standort. Setz die Orte selbst.`); return setzen(ohne[0], ohne.slice(1)); }
-  const n = neu.size; melde(schief ? `${schief} Fotos ließen sich nicht lesen` : zu ? "Foto hinzugefügt" : n && dazu.size ? `${n} neue Spots, ${dazu.size} ergänzt` : n > 1 ? `${n} neue Spots gefunden` : n ? "Ort gefunden" : `Gehört zu ${nameVon(alle[0])}`);
+  const n = neu.size; melde(schief ? schief === 1 ? "Ein Foto ließ sich nicht lesen" : `${schief} Fotos ließen sich nicht lesen` : zu ? "Foto hinzugefügt" : n && dazu.size ? `${n} neue Spots, ${dazu.size} ergänzt` : n > 1 ? `${n} neue Spots gefunden` : n ? "Ort gefunden" : `Gehört zu ${nameVon(alle[0])}`);
   if (alle.length === 1) zeigeOrt(alle[0]); else { start(1); const b = new maplibregl.LngLatBounds(); alle.forEach(s => b.extend([s.lon, s.lat])); if (kartenDa) karte.fitBounds(b, { padding: 36, maxZoom: 15 }); }
 }
 const neueStelle = (lat, lon) => { const o = { id: "m" + lat.toFixed(5) + lon.toFixed(5), n: "", lat, lon, g: 0 }; zeigeOrt(o); Licht.hole(`https://photon.komoot.io/reverse?lat=${lat.toFixed(5)}&lon=${lon.toFixed(5)}&lang=de`).then(j => { const p = j.features[0]?.properties; if (p && sicht.o === o) { o.n = p.name || [p.street, p.housenumber].filter(Boolean).join(" "); o.adr = [p.name && p.street, p.district, p.city].filter(Boolean).join(", "); zeigeOrt(o, sicht.ms, Blatt.rast); } }).catch(() => {}); };
