@@ -1,3 +1,4 @@
 { "id": "/228spot/", "name": "228SPOT", "short_name": "228SPOT", "lang": "de", "start_url": "./", "scope": "./",
-  "display": "standalone", "orientation": "any", "background_color": "#eefaf5", "theme_color": "#eefaf5",
+  "display": "standalone", "orientation": "any", "background_color": "#f6f4ee", "theme_color": "#f6f4ee",
+  "shortcuts": [{ "name": "Ort fotografieren", "url": "./?start=kamera" }],
   "icons": [ { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" }, { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" } ] }

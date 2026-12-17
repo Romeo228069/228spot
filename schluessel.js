@@ -1,2 +1,0 @@
-// Öffentlicher Teil des Mitteilungsschlüssels.
-self.PUSH_SCHLUESSEL = "BFonnlCNAOEpyrsrfL9ETgRQN3_ZQWvdewPU28h4TfPxJgrxZ6di_MLNvGD9mQpTuuXaswYEKOHv422t0D0VUlw";
