@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>228SPOT Test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eefaf5">
+<meta name="apple-mobile-web-app-title" content="228SPOT">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Was kann dein iPhone?</h1>
+    <p id="stand"></p>
+  </header>
+
+  <section id="k-installiert">
+    <h2>Installieren</h2>
+    <p>In Safari auf Teilen tippen, dann „Zum Home-Bildschirm“. Danach 228SPOT über das neue Symbol öffnen und dort weitermachen.</p>
+    <output></output>
+  </section>
+
+  <section id="k-kamera">
+    <h2>Kamera</h2>
+    <p>Starten, einmal auslösen, dann das iPhone quer drehen und noch einmal auslösen.</p>
+    <div class="bild" hidden><video playsinline muted autoplay></video><button class="ausloeser" aria-label="Auslösen"></button></div>
+    <button class="knopf" id="kamera-an">Kamera starten</button>
+    <output></output>
+    <div class="frage" id="frage-kamera" hidden>
+      <p>Hat iOS bei diesem Start wieder nach der Kamera gefragt?</p>
+      <div class="paar"><button data-wert="ja">Ja</button><button data-wert="nein">Nein</button></div>
+    </div>
+  </section>
+
+  <section id="k-kompass">
+    <h2>Kompass</h2>
+    <p id="kompass-text">Erlauben, dann führt dich die Seite durch zwei Messungen.</p>
+    <div class="grad" aria-live="off" hidden><span id="grad">0</span>°</div>
+    <button class="knopf" id="kompass-an">Kompass erlauben</button>
+    <output></output>
+  </section>
+
+  <section id="k-standort">
+    <h2>Standort</h2>
+    <p>Am besten draußen. Deine Koordinaten werden weder gezeigt noch gespeichert.</p>
+    <button class="knopf" id="standort-an">Standort messen</button>
+    <output></output>
+  </section>
+
+  <section id="k-offline">
+    <h2>Ohne Netz</h2>
+    <p>Flugmodus an, WLAN aus, App ganz schließen und neu öffnen. Dann ein Foto auslösen.</p>
+    <output></output>
+  </section>
+
+  <section id="k-mitteilung">
+    <h2>Mitteilung</h2>
+    <p>Erlauben und die Anmeldung in den Chat kopieren. Dann schicke ich dir vom Mac eine Testmitteilung. Lass 228SPOT dabei geschlossen.</p>
+    <button class="knopf" id="push-an">Mitteilungen erlauben</button>
+    <button class="knopf zweit" id="push-kopie" hidden>Anmeldung kopieren</button>
+    <output></output>
+  </section>
+
+  <section id="k-knopf">
+    <h2>Action Button</h2>
+    <p>In der App Kurzbefehle einen Kurzbefehl mit der Aktion „URL öffnen“ anlegen und diesen Link einsetzen. Danach ausführen.</p>
+    <button class="knopf zweit" id="link-kopie">Link kopieren</button>
+    <output></output>
+    <div class="frage" id="frage-knopf">
+      <p>Wo ist der Link aufgegangen?</p>
+      <div class="paar"><button data-wert="App">In 228SPOT</button><button data-wert="Safari">In Safari</button></div>
+    </div>
+    <div class="frage" id="frage-appoeffnen">
+      <p>Lässt sich 228SPOT bei der Aktion „App öffnen“ auswählen?</p>
+      <div class="paar"><button data-wert="ja">Ja</button><button data-wert="nein">Nein</button></div>
+    </div>
+  </section>
+
+  <section id="k-ergebnis">
+    <h2>Ergebnis</h2>
+    <p>Wenn du durch bist, kopieren und in den Chat einfügen.</p>
+    <pre id="bericht"></pre>
+    <button class="knopf" id="bericht-kopie">Ergebnis kopieren</button>
+    <output></output>
+  </section>
+</main>
+<script src="db.js"></script>
+<script src="schluessel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

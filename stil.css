@@ -1,0 +1,34 @@
+:root { color-scheme: light; --text: #17211e; --text2: #50605a; --ton: #00705f; --gut: #00742b; --schlecht: #b3261e; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; background: #eefaf5; }
+body { min-height: 100dvh; color: var(--text); font: 17px/1.4 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background: linear-gradient(165deg, #dcf5ea 0%, #f4faf5 42%, #ffe9db 100%); }
+main { max-width: 560px; margin: auto; display: grid; gap: 16px;
+  padding: calc(env(safe-area-inset-top) + 28px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 40px) calc(env(safe-area-inset-left) + 16px); }
+main > * { min-width: 0; }
+header { padding: 0 6px 8px; }
+h1 { font-size: 32px; line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; }
+header p { margin-top: 8px; color: var(--text2); }
+section { background: #fff; border-radius: 28px; padding: 22px; box-shadow: 0 10px 30px rgb(40 90 75 / .07); display: grid; gap: 14px; }
+section > * { min-width: 0; }
+h2 { font-size: 21px; line-height: 1.2; }
+section p { color: var(--text2); }
+button { font: inherit; font-weight: 600; border: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .2s; }
+button:active { transform: scale(.97); }
+button:focus-visible { outline: 3px solid #17211e; outline-offset: 3px; }
+button:disabled { opacity: .5; }
+.knopf { min-height: 52px; border-radius: 26px; background: var(--ton); color: #fff; padding: 0 20px; }
+.knopf.zweit, .paar button { background: #e1f5ed; color: #005446; }
+.paar { display: flex; gap: 10px; margin-top: 10px; }
+.paar button { flex: 1; min-height: 48px; border-radius: 24px; padding: 0 8px; }
+.paar button[aria-pressed=true] { background: var(--ton); color: #fff; }
+output { display: block; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+output:empty { display: none; }
+output.gut { color: var(--gut); } output.schlecht { color: var(--schlecht); }
+.bild { position: relative; border-radius: 20px; overflow: hidden; background: #dfe9e4; }
+video { display: block; width: 100%; max-height: 74vh; object-fit: cover; }
+.ausloeser { position: absolute; left: 50%; bottom: 16px; width: 72px; height: 72px; margin-left: -36px; border-radius: 50%; background: #fff; border: 5px solid #fff; box-shadow: inset 0 0 0 3px #17211e, 0 4px 16px rgb(0 0 0 / .3); }
+.grad { font: 600 56px/1 ui-rounded, -apple-system, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.5 ui-monospace, Menlo, monospace; background: #f3f8f5; border-radius: 16px; padding: 14px; user-select: text; -webkit-user-select: text; }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
