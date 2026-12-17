@@ -259,7 +259,7 @@ async function fremdfoto(o) {
   const t = document.createElement("div"), rein = x => { t.innerHTML = ""; t.textContent = String(x || "").replace(/<[^>]*>/g, ""); return t.textContent.trim().slice(0, 60); };
   try {
     const j = await Licht.hole(`https://commons.wikimedia.org/w/api.php?${new URLSearchParams({ action: "query", format: "json", origin: "*", generator: "geosearch", ggsnamespace: 6, ggscoord: o.lat.toFixed(5) + "|" + o.lon.toFixed(5), ggsradius: 150, ggslimit: 12, prop: "imageinfo", iiprop: "url|extmetadata|size|mime", iiurlwidth: 500, iiextmetadatafilter: "Artist|LicenseShortName" })}`);
-    const x = Object.values(j.query?.pages || {}).map(p => ({ t: p.title, ...p.imageinfo?.[0] })).filter(i => i.mime === "image/jpeg" && i.width >= 1200 && i.width > i.height && !/plan|karte|schild|tafel|logo|stolperstein/i.test(i.t))[0]; if (!x) return;
+    const x = Object.values(j.query?.pages || {}).map(p => ({ t: p.title, ...p.imageinfo?.[0] })).filter(i => i.mime === "image/jpeg" && i.width >= 1200 && i.width > i.height && !/plan|karte|schild|tafel|logo|stolperstein/i.test(i.t) && ORTE.passt(nameVon(o), i.t))[0]; if (!x) return;
     Object.assign(o, { f: x.thumburl.split("?")[0], q: x.descriptionurl, u: rein(x.extmetadata?.Artist?.value) || "Unbekannt", l: rein(x.extmetadata?.LicenseShortName?.value) });
     if (sicht.o === o && $("#fremd")) { $("#fremd").innerHTML = fremdbild(o); $("#fremd").hidden = false; }
     return true;
@@ -320,9 +320,9 @@ async function lege(f, zu) {
   await DB.ablegen(rein(kopie), [[id, { gross: f.gross, klein: f.klein }]]); Object.assign(ziel, kopie); if (!s) spots.push(ziel); navigator.storage?.persist?.(); zeigeSpots(); nachtragen(ziel); return { s: ziel, neu: !s };
 }
 async function importiere(dateien, zu) {
-  const l = [...dateien]; if (!l.length) return; melde(l.length > 1 ? `${l.length} Fotos werden gelesen…` : "Foto wird gelesen…"); const neu = new Set(), dazu = new Set(), ohne = []; let schief = 0;
-  for (const d of l) try { const r = await lege(await Foto.datei(d), zu); (r.neu ? neu : neu.has(r.s) ? neu : dazu).add(r.s); if (r.s.lat == null && !ohne.includes(r.s)) ohne.push(r.s); } catch (f) { console.warn(f); schief++; }
-  const alle = [...neu, ...dazu]; if (!alle.length) return melde("Das Foto ließ sich nicht lesen. HEIC geht nur in Safari, JPEG überall.");
+  const l = [...dateien]; if (!l.length) return; melde(l.length > 1 ? `${l.length} Fotos werden gelesen…` : "Foto wird gelesen…"); const neu = new Set(), dazu = new Set(), ohne = []; let schief = 0, voll = false;
+  for (const d of l) { let gelesen = false; try { const q = await Foto.datei(d); gelesen = true; const r = await lege(q, zu); (r.neu ? neu : neu.has(r.s) ? neu : dazu).add(r.s); if (r.s.lat == null && !ohne.includes(r.s)) ohne.push(r.s); } catch (f) { console.warn(f); schief++; voll ||= gelesen; } }
+  const alle = [...neu, ...dazu]; if (!alle.length) return melde(voll ? "Das Foto ließ sich nicht sichern. Im privaten Modus geht das nicht, sonst ist der Speicher voll." : "Das Foto ließ sich nicht lesen. HEIC geht nur in Safari, JPEG überall.");
   if (ohne.length) { melde(ohne.length === 1 ? "Im Foto steckt kein Standort. Setz den Ort selbst." : `${ohne.length} Fotos ohne Standort. Setz die Orte selbst.`); return setzen(ohne[0], ohne.slice(1)); }
   const n = neu.size; melde(schief ? schief === 1 ? "Ein Foto ließ sich nicht lesen" : `${schief} Fotos ließen sich nicht lesen` : zu ? "Foto hinzugefügt" : n && dazu.size ? `${n} neue Spots, ${dazu.size} ergänzt` : n > 1 ? `${n} neue Spots gefunden` : n ? "Ort gefunden" : `Gehört zu ${nameVon(alle[0])}`);
   if (alle.length === 1) zeigeOrt(alle[0]); else { start(1); const b = new maplibregl.LngLatBounds(); alle.forEach(s => b.extend([s.lon, s.lat])); if (kartenDa) karte.fitBounds(b, { padding: 36, maxZoom: 15 }); }
@@ -337,7 +337,7 @@ function loesche(s) {
   setTimeout(() => { if (!zurueck) DB.loesche(s).catch(f => fehler("Löschen hat nicht geklappt", f)); }, 7200);
 }
 function setzen(s, rest = []) {
-  setzeSicht({ art: "setzen", o: s || null, rest }, `<div class="kopfort">${s?.fotos[0] ? `<img class="setzbild" data-bild="${esc(s.fotos[0].id)}" alt="" width="64" height="64">` : ""}<div><h1>Wo ist das?</h1><p class="leise">Schieb die Karte unter die Nadel.</p></div></div>`, `<div class="tasten"><button class="taste" data-abbruch>Abbrechen</button><button class="taste haupt" data-hier>Hier sichern</button></div>${s?.fotos[0] && s.lat == null ? `<p class="leise">Tipp fürs nächste Mal: Beim Auswählen der Fotos auf „Optionen“ tippen und „Standort“ einschalten. Dann findet 228SPOT den Ort selbst.</p>` : ""}`, 1);
+  setzeSicht({ art: "setzen", o: s || null, rest }, `<div class="kopfort">${s?.fotos[0] ? `<img class="setzbild" data-bild="${esc(s.fotos[0].id)}" alt="" width="64" height="64">` : ""}<div><h1>Wo ist das?</h1><p class="leise">Schieb die Karte unter die Nadel.</p></div></div>`, `<div class="tasten"><button class="taste" data-abbruch>Abbrechen</button><button class="taste haupt" data-hier>Hier sichern</button></div>${s?.fotos[0] && s.lat == null ? `<p class="leise">Tipp fürs nächste Mal: Beim Auswählen der Fotos muss unten stehen, dass der Standort enthalten ist. Sonst auf die drei Punkte tippen und ihn einschalten.</p>` : ""}`, 1);
   if (s?.lat != null) flieg(s, 16); stelleKreuz();
 }
 function stelleKreuz() { if (!kartenDa) return; const p = karte.project(karte.getCenter()); $("#kreuz").style.left = p.x + "px"; $("#kreuz").style.top = p.y + "px"; }

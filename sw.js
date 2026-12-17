@@ -1,5 +1,5 @@
 // Die App liegt komplett auf dem Gerät. Gesehene Kartenteile bleiben für unterwegs.
-const FASSUNG = "228spot-app-2", KACHELN = "228spot-kacheln";
+const FASSUNG = "228spot-app-3", KACHELN = "228spot-kacheln";
 const DATEIEN = ["./", "index.html", "stil.css", "symbole.js", "db.js", "orte.js", "licht.js", "foto.js", "app.js", "hessen.json", "manifest.webmanifest", "icon-180.png", "icon-512.png", "karte/maplibre-gl.js", "karte/maplibre-gl.css", "karte/stil.json"];
 self.addEventListener("install", e => e.waitUntil(caches.open(FASSUNG).then(c => c.addAll(DATEIEN.map(d => new Request(d, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(n => Promise.all(n.filter(x => x.startsWith("228spot-") && x !== FASSUNG && x !== KACHELN).map(x => caches.delete(x)))).then(() => self.clients.claim())));

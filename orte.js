@@ -67,5 +67,12 @@ nwr["natural"~"^(cliff|rock|stone)$"]["name"]${f};
     return aus;
   }
   const DIENSTE = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
-  z.ORTE = { KAT, abfrage, ordne, weit, DIENSTE };
+  // Zeigt ein Foto wirklich diesen Ort? Nur wenn sein Titel ein eigenes Wort des Ortsnamens nennt.
+  const glatt = t => t.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
+  const ALLERWELT = /^(frankfurt|main|alte[rs]?|neue[rs]?|street|haus|platz|park|bruecke|turm|steg|strasse|parkhaus|garten|treppe|museum)$/;
+  function passt(name, titel) {
+    const n = glatt(name || ""), t = glatt(titel).replace(/_/g, " "); if (!n) return false; if (t.includes(n)) return true;
+    return n.split(/[^a-z0-9]+/).some(w => w.length > 4 && !ALLERWELT.test(w) && t.includes(w));
+  }
+  z.ORTE = { KAT, abfrage, ordne, weit, DIENSTE, passt };
 })(typeof self !== "undefined" ? self : globalThis);
